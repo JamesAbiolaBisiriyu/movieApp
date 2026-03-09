@@ -428,6 +428,82 @@ Duration: 0.8s
 
 ---
 
+## 📱 Mobile Responsiveness
+
+CineVerse is fully responsive and optimized for all devices. The app automatically adapts to different screen sizes and orientations.
+
+### Responsive Breakpoints
+
+| Device Type | Screen Width | Columns | Features |
+|------------|-------------|---------|----------|
+| Desktop | 1200px+ | 4-5 | Full layout with sidebars |
+| Tablet | 768px - 1199px | 3-4 | Optimized spacing |
+| Mobile | 480px - 767px | 2 | Touch-optimized UI |
+| Small Mobile | < 480px | 2 | Compact layout |
+
+### Mobile Optimizations
+
+✅ **Touch-Friendly Interactions**
+- Larger tap targets (buttons, chips)
+- Touch event support for genre selection
+- Improved spacing for finger-friendly UI
+
+✅ **Mobile-First CSS**
+- Responsive grid that adapts to screen size
+- Font sizes scale based on device
+- Optimized padding and margins
+
+✅ **Smart Scrolling**
+- On mobile: Scrolls to movie section (not top)
+- On tablet/desktop: Scrolls to page top
+- Smooth scroll animation for better UX
+
+✅ **Performance Optimized**
+- Passive event listeners for scroll
+- Removed decorative elements on small screens
+- Optimized background gradients
+
+✅ **Orientation Support**
+- Detects portrait/landscape changes
+- Responsive to device rotation
+- Landscape mode optimizations
+
+✅ **Search Bar Mobile**
+- Full-width search on small screens
+- Optimized input sizing
+- Touch-friendly keyboard
+
+✅ **Navigation Mobile**
+- Brand name hidden on small screens
+- Compact header layout
+- Flexible navigation bar
+
+✅ **Movie Cards Mobile**
+- 2-column grid on phones
+- Optimized poster height
+- Truncated titles with text clipping
+- Readable font sizes
+
+### Testing on Mobile
+
+**Recommended Testing Methods:**
+1. **Chrome DevTools** - F12 → Device Toolbar
+2. **Firefox DevTools** - F12 → Responsive Design Mode
+3. **Physical Devices** - Test on actual phones/tablets
+4. **BrowserStack** - Cross-device testing
+
+**Test Scenarios:**
+- [ ] Portrait orientation (phones)
+- [ ] Landscape orientation (phones)
+- [ ] Tablet portrait mode
+- [ ] Tablet landscape mode
+- [ ] Touch interactions on genre chips
+- [ ] Search functionality on mobile
+- [ ] Pagination on small screens
+- [ ] Image loading on slow connections
+
+---
+
 ## 🌐 Browser Compatibility
 
 | Browser | Support |

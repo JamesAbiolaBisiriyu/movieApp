@@ -1,5 +1,20 @@
 // https://api.themoviedb.org/3/movie/popular?language=en-US&page=1
 
+// MOBILE DETECTION AND OPTIMIZATION
+// Detect if user is on a mobile device
+const isMobileDevice = () => {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+};
+
+// Detect screen size
+const isMobileScreen = window.innerWidth <= 768;
+const isSmallMobileScreen = window.innerWidth <= 480;
+
+// Log device type for debugging
+console.log('Mobile Device:', isMobileDevice());
+console.log('Mobile Screen:', isMobileScreen);
+console.log('Small Mobile Screen:', isSmallMobileScreen);
+
 const options = {
   method: 'GET',
   headers: {
@@ -31,17 +46,63 @@ const genreMap = {
   animation: 16
 };
 
+// MOBILE OPTIMIZATION: Add touch-friendly event handling
 // Initialize chip event listeners
 document.addEventListener("DOMContentLoaded", () => {
   const chips = document.querySelectorAll(".chip");
   chips.forEach(chip => {
     chip.addEventListener("click", handleGenreClick);
+    // Add touch event for better mobile responsiveness
+    chip.addEventListener("touchend", handleGenreClick);
   });
 
   if (searchInput) {
     searchInput.addEventListener("input", handleSearch);
   }
+
+  // MOBILE OPTIMIZATION: Improve scroll performance
+  // Use passive event listeners for better performance
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  
+  // MOBILE OPTIMIZATION: Detect orientation changes
+  window.addEventListener("orientationchange", handleOrientationChange);
+  window.addEventListener("resize", handleWindowResize);
 });
+
+// Handle screen orientation changes (portrait to landscape)
+function handleOrientationChange() {
+  console.log('Orientation changed:', window.orientation);
+  // Reflow layout on orientation change
+  setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, 100);
+}
+
+// Handle window resize events
+function handleWindowResize() {
+  const newIsMobileScreen = window.innerWidth <= 768;
+  const newIsSmallMobileScreen = window.innerWidth <= 480;
+  
+  // If screen size category changed, log it
+  if (newIsMobileScreen !== isMobileScreen || newIsSmallMobileScreen !== isSmallMobileScreen) {
+    console.log('Screen size changed - Mobile:', newIsMobileScreen, 'Small:', newIsSmallMobileScreen);
+  }
+}
+
+// Track scroll position for mobile optimization
+let lastScrollTop = 0;
+let scrollDirection = "up";
+
+function handleScroll() {
+  const currentScroll = window.pageYOffset;
+  
+  if (currentScroll > lastScrollTop) {
+    scrollDirection = "down";
+  } else {
+    scrollDirection = "up";
+  }
+  lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+}
 
 function handleGenreClick(event) {
   const chips = document.querySelectorAll(".chip");
@@ -185,6 +246,21 @@ async function getTopRatedMovies() {
   }
 }
 
+/**
+ * MOBILE OPTIMIZATION: Smart scroll function
+ * Adjusts scroll behavior based on device type and screen size
+ */
+function smartScroll(targetElement) {
+  // On mobile phones, scroll to the section instead of top
+  if (isSmallMobileScreen) {
+    // Scroll to the movie grid instead of page top
+    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    // On tablets and desktop, scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
 // Pagination functions
 function nextTrendingPage() {
   currentPageTrending++;
@@ -196,7 +272,9 @@ function nextTrendingPage() {
     getPopularMovies();
   }
   document.getElementById("trending-current").textContent = currentPageTrending;
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  
+  // Use smart scroll for better mobile UX
+  smartScroll(trendingMoviesContainer);
 }
 
 function prevTrendingPage() {
@@ -210,7 +288,9 @@ function prevTrendingPage() {
       getPopularMovies();
     }
     document.getElementById("trending-current").textContent = currentPageTrending;
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    
+    // Use smart scroll for better mobile UX
+    smartScroll(trendingMoviesContainer);
   }
 }
 
@@ -218,7 +298,9 @@ function nextTopRatedPage() {
   currentPageTopRated++;
   getTopRatedMovies();
   document.getElementById("toprated-current").textContent = currentPageTopRated;
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  
+  // Use smart scroll for better mobile UX
+  smartScroll(topRatedMoviesContainer);
 }
 
 function prevTopRatedPage() {
@@ -226,7 +308,9 @@ function prevTopRatedPage() {
     currentPageTopRated--;
     getTopRatedMovies();
     document.getElementById("toprated-current").textContent = currentPageTopRated;
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    
+    // Use smart scroll for better mobile UX
+    smartScroll(topRatedMoviesContainer);
   }
 }
 
