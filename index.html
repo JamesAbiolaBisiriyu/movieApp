@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineVerse – Movie Recommendations</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">CV</div>
+          <span>CineVerse</span>
+        </div>
+        <input type="search" id="search-input" placeholder="Search movies, genres, actors…" />
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-card">
+          <h1>Find Your Next Favorite Movie 🎬</h1>
+          <p>
+            Curated recommendations based on trends, ratings, and genres you
+            love.
+          </p>
+          <a class="cta" href="#trending">Explore Trending</a>
+        </div>
+        <div class="filters">
+          <strong>Popular Genres</strong>
+          <div class="chips">
+            <span class="chip" data-genre="action">Action</span>
+            <span class="chip" data-genre="drama">Drama</span>
+            <span class="chip" data-genre="comedy">Comedy</span>
+            <span class="chip" data-genre="sci-fi">Sci‑Fi</span>
+            <span class="chip" data-genre="romance">Romance</span>
+            <span class="chip" data-genre="thriller">Thriller</span>
+            <span class="chip" data-genre="animation">Animation</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="trending">
+        <div class="section-title">
+          <h2>Trending Now</h2>
+          <span>Updated daily</span>
+        </div>
+        <div class="grid" id="trending-movies">
+          
+          <!-- Render movie contents here -->
+        </div>
+        <div class="pagination">
+          <button onclick="prevTrendingPage()">← Previous</button>
+          <span id="trending-page">Page <span id="trending-current">1</span></span>
+          <button onclick="nextTrendingPage()">Next →</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Top Rated</h2>
+          <span>All time favorites</span>
+        </div>
+        <div class="grid" id="top-rated-movies">
+          <!-- Render movie contents here -->
+        </div>
+        <div class="pagination">
+          <button onclick="prevTopRatedPage()">← Previous</button>
+          <span id="toprated-page">Page <span id="toprated-current">1</span></span>
+          <button onclick="nextTopRatedPage()">Next →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 CineVerse. Designed with ❤️ for movie lovers.</p>
+    </footer>
+    <script src="./index.js"></script>
+  </body>
+</html>
